@@ -1,6 +1,6 @@
 # Localising Broken Relationships in Stock-Return Models with Instance-Based Counterfactuals
 
-Final-year project. When a stock-return classifier is refit after a regime change, do instance-based counterfactuals (NICE) identify which feature-return relationship broke more accurately than SHAP difference or permutation-importance difference?
+Final-year project. When a stock-return classifier is refit after a regime change, which method best identifies the feature-return relationship that broke: computed counterfactuals (DiCE), instance-based counterfactuals (NICE) or SHAP difference?
 
 > 🚧 Work in progress.
 
@@ -10,13 +10,13 @@ A gradient-boosted classifier (XGBoost) predicts each month whether each stock w
 
 The diagnosis pipeline:
 1. Train an **old model** on window A and a **refit model** on a recent window B.
-2. Generate **NICE counterfactuals** (nearest unlike neighbour) for the same query stocks under both models.
+2. Generate counterfactuals for the same query stocks under both models, in two ways: **computed** (DiCE) and **instance-based** (NICE, which borrows values from the nearest unlike neighbour).
 3. Score each feature by how differently it is used in the two sets of counterfactuals.
-4. The top-ranked feature is the predicted broken relationship.
+4. For each method, the top-ranked feature is its predicted broken relationship.
 
-The method is evaluated on a **planted-break benchmark**: real price and volume features with labels generated from a known rule that changes on a known date, so the broken feature is known. It is compared against:
-- SHAP difference
-- permutation-importance difference
+The method is evaluated on a **planted-break benchmark**: real price and volume features with labels generated from a known rule that changes on a known date, so the broken feature is known. DiCE and NICE are compared with each other and against:
+- SHAP difference, the main competitor
+- permutation-importance difference, as an extra baseline
 - logistic-regression coefficient change, as a sanity check
 - a random ranking
 
@@ -29,7 +29,7 @@ src/
   data/       download, feature construction, labels
   benchmark/  planted-break rules
   models/     XGBoost + logistic regression, purged time splits
-  explain/    NICE, SHAP-difference, PFI-difference
+  explain/    DiCE, NICE, SHAP-difference, PFI-difference
   eval/       localisation metrics and null test
 experiments/  one script per experiment
 results/      tables and figures
@@ -44,7 +44,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Core dependencies: `xgboost`, `scikit-learn`, `NICEx`, `shap`, `pandas`, `pyarrow`, `yfinance`.
+Core dependencies: `xgboost`, `scikit-learn`, `NICEx`, `dice-ml`, `shap`, `pandas`, `pyarrow`, `yfinance`.
 
 ## Data
 
@@ -85,7 +85,7 @@ Each configuration is repeated across seeds and windows, and reported as a mean 
 | Refit window | short to long (default: 4 years) | How much recent data does diagnosis need? |
 
 ### Planned figures
-1. **Disagreement per feature, break vs no break**, for NICE, SHAP and PFI.
+1. **Disagreement per feature, break vs no break**, for DiCE, NICE, SHAP and PFI.
 2. **Top-1 accuracy vs noise level**, one line per method, with confidence intervals.
 3. **Null-test AUROC per method**, across break sizes.
 4. **Correlated-feature case:** how each method spreads credit between Mom12m and Mom6m.
@@ -111,11 +111,12 @@ This project brings together three lines of work, none of which covers the whole
   None of these is tested on financial data, and none is compared head-to-head against SHAP.
 - **Explainable ML for asset pricing:** Gu, Kelly & Xiu (2020) and Goswami & Uddin (2025) establish the models, the features and the very low signal-to-noise of monthly returns. They explain what a model has learned, but not what *broke* when the market changed.
 
-This project applies the instance-based counterfactuals of the first line to the model-change problem of the second, in the noisy, non-stationary setting of the third. It adds a quantitative head-to-head of counterfactual, SHAP and permutation-importance differences. The comparison runs on the same models, on planted breaks with a known ground truth, and includes a null test for refit noise.
+This project applies the instance-based counterfactuals of the first line to the model-change problem of the second, in the noisy, non-stationary setting of the third. It adds a quantitative head-to-head of computed counterfactual (DiCE), instance-based counterfactual (NICE), SHAP and permutation-importance differences. The comparison runs on the same models, on planted breaks with a known ground truth, and includes a null test for refit noise.
 
 ## References
 
 - Brughmans, Leyman & Martens (2023). *NICE: an algorithm for nearest instance counterfactual explanations.*
+- Mothilal, Sharma & Tan (2020). *Explaining machine learning classifiers through diverse counterfactual explanations.* (DiCE)
 - Delaney, Greene & Keane (2021). *Instance-based counterfactual explanations for time series classification.*
 - Artelt et al. (2022). *Contrastive explanations for explaining model adaptations.*
 - Hinder et al. (2022). *Contrasting explanation of concept drift.*
