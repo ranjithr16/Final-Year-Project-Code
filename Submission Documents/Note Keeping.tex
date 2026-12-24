@@ -1,13 +1,16 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{Note Keeping}
-\author{Rachel Ranjith}
-\date{December 2026}
+\documentclass[11pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.5em}
+\renewcommand{\familydefault}{\sfdefault}
+\setcounter{secnumdepth}{0}
+\pagestyle{empty}
 
 \begin{document}
 
-\maketitle
+{\LARGE\bfseries FYP notes}
 
 \section{What we're doing}
 Stock model gets retrained after the market changes. Which pattern broke? Which finds it best: computed counterfactuals (DiCE), instance ones (NICE), or SHAP?
