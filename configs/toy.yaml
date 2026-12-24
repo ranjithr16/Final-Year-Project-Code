@@ -1,0 +1,10 @@
+seed: 0
+rows: 2000
+noise: 1.0
+
+# How much each feature counts towards winning
+old_weights: {A: 1, B: 1, C: 1, D: 0, E: 0}
+new_weights: {A: -1, B: 1, C: 1, D: 0, E: 0}
+
+# XGBoost settings
+model: {n_estimators: 100, max_depth: 5, learning_rate: 0.01}
