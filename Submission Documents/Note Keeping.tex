@@ -22,35 +22,136 @@ Stock model gets retrained after the market changes. Which pattern broke? Which 
   \item extra baseline, same scoring: change in feature importance (PFI)
 \end{itemize}
 
-\section{Decisions so far}
+\section{Log}
+
+\textbf{Set 5}
+t
+Rough throwaway test on fake data. Only 16 to 24 repeats, so gaps of 10 to 20 points could be luck.
 \begin{itemize}
-  \item dropped the early warning half (too broad). Only ``what broke'' now
-  \item added computed counterfactuals, to test if the instance part actually matters (Eoin ok with it)
-  \item DiCE for computed, on both small data and stocks. Not Artelt's own tool, probably won't work on XGBoost
-  \item Goswami = reference for features and model settings, not our codebase
-  \item free price data only, no WRDS / Massive
-  \item real events (2009, COVID) are just illustration, no right answer there
+  \item \textbf{found:} it works. All three can find a full flip, even with noise like real stocks
+  \item \textbf{found:} order so far is SHAP, then NICE, then DiCE. Gap grows as breaks get smaller or data gets noisier
+  \item \textbf{found:} A half as strong, 25 stocks: SHAP 88\%, NICE 62\%, DiCE 38\% (random mode) or 25\% (genetic). Guessing = 20\%
+  \item \textbf{found:} so borrowing from real stocks does seem to help (NICE over DiCE)
+  \item \textbf{found:} NICE probably trails because it only changes 1 or 2 features per stock. SHAP scores all of them
+  \item \textbf{found:} asking NICE about more stocks helps a bit, then levels off. A half as strong: 46\% at 25, 62\% at 1,000 (SHAP 79\%)
+  \item \textbf{found:} more training data helps more. 14,000 to 40,000 rows: NICE 54\% to 83\%, SHAP 79\% to 96\%
+  \item \textbf{found:} look-alike features: SHAP does blame the wrong one sometimes (12 to 38\%), but still beats NICE
+  \item \textbf{found:} scoring by direction beats direction + size for NICE
+  \item \textbf{realised:} don't bet the thesis on NICE winning. ``When does each one stop working?'' has a real answer either way
+  \item \textbf{come back to:} ``how much data does each method need to spot a break?'' as a main graph
+  \item \textbf{come back to:} DiCE is slow (0.2 to 0.5s per stock, NICE about 0.02s), but all three should use the same stocks
 \end{itemize}
 
-\section{Where the papers sit}
+\textbf{Set 4}
+\begin{itemize}
+  \item \textbf{did:} fake data + old/new models. 82\% on their own data, 59\% on each other's, so the break is real
+  \item \textbf{decided:} part 1 = our own fake data, not Artelt's blobs. His only have 2 features, and his change is a new group of points, not a changed rule
+  \item \textbf{decided:} 5 features, rule is A + B + C. D and E do nothing, to catch methods that blame random features
+  \item \textbf{realised:} ``stops mattering'' and ``flips'' are the same dial. A's weight goes from +1 (nothing broken) to 0 to -1 (flipped)
+  \item \textbf{realised:} scoring has to track direction, otherwise a flip looks like no break
+  \item \textbf{come back to:} how to turn DiCE, NICE and SHAP into the same kind of number
+  \item \textbf{come back to:} run Artelt's blobs as an extra check?
+\end{itemize}
+
+\textbf{Set 3}
+\begin{itemize}
+  \item \textbf{decided:} question is now DiCE vs NICE vs SHAP. Added computed counterfactuals to test if the instance part actually matters
+  \item \textbf{decided:} DiCE for computed, on both small data and stocks. Not Artelt's own tool, probably won't work on XGBoost
+  \item \textbf{decided:} Goswami = reference for features and model settings, not our codebase
+  \item \textbf{found:} DiCE has a mode that picks from real data (kdtree). Avoid, too close to NICE
+  \item \textbf{found:} latest NICE and DiCE need different pandas versions
+  \item \textbf{did:} interim report skeleton
+  \item \textbf{come back to:} is DiCE fast enough on XGBoost?
+  \item \textbf{come back to:} is the right answer known for Artelt's real datasets?
+\end{itemize}
+
+\textbf{Set 2}
+\begin{itemize}
+  \item \textbf{talked about:} building on existing work vs starting from scratch. Looked at Goswami's and Artelt's repos
+\end{itemize}
+
+\textbf{Set 1}
+\begin{itemize}
+  \item \textbf{decided:} dropped the early warning half (too broad). Only ``what broke'' now
+  \item \textbf{decided:} free price data only, no WRDS / Massive
+  \item \textbf{decided:} real events (2009, COVID) are just illustration, no right answer there
+  \item \textbf{found:} comparing counterfactuals old vs new is NOT our idea (Artelt)
+  \item \textbf{come back to:} biggest risk, NICE differs between any two retrains, even when nothing broke. Part 1 tests this
+\end{itemize}
+
+\section{The parts}
+Same loop every time: break one thing, retrain, ask each method what broke, check the answer. Only the data gets harder.
+
+\textbf{Part 1: fake data}
+\begin{itemize}
+  \item make old data (2,000 rows, features A to E), train old model \textit{(done)}
+  \item make new data with A flipped, train new model \textit{(done)}
+  \item pick about 100 rows, run DiCE, NICE and SHAP on them under both models
+  \item one number per feature per method: how much did its role change?
+  \item did A come out on top?
+  \item same again with nothing broken, numbers should stay small
+  \item repeat about 20 times, then try smaller breaks (A = 0.5, 0, -0.5)
+  \item move on if: at least one method finds the big break and stays quiet when nothing broke
+\end{itemize}
+
+\textbf{Part 2: real stock features, made-up rule}
+\begin{itemize}
+  \item about 300 stocks, free prices (yfinance)
+  \item 3 features: 12-month momentum, last month's return, volatility
+  \item our rule still picks the winners, so we still know the right answer
+  \item go / no-go: does a real break stand out from an ordinary retrain?
+\end{itemize}
+
+\textbf{Part 3: scale up}
+\begin{itemize}
+  \item 10 to 15 features
+  \item vary: which one breaks, how badly, how noisy, how much data we retrain on
+  \item include correlated features (12 vs 6-month momentum). SHAP might split the blame there
+  \item main table: how often each method is right. Main graph: accuracy vs noise
+\end{itemize}
+
+\textbf{Part 4: real events}
+\begin{itemize}
+  \item 2009 momentum crash, COVID. Maybe one paid month of data for delisted stocks
+\end{itemize}
+
+\textbf{Part 5: write up}
+
+\section{Look back at}
+
+\textbf{What the methods do}
+\begin{itemize}
+  \item counterfactual: smallest change that flips the model's answer
+  \item DiCE: searches for that change, result can be a made-up stock
+  \item NICE: finds the most similar real stock with the other answer, copies its values over until it flips
+  \item SHAP: splits the credit for the answer between the features. Not a counterfactual
+  \item PFI: shuffle a feature, see how much worse the model gets. No direction, so will probably miss flips
+\end{itemize}
+
+\textbf{Where the papers sit}
 \begin{itemize}
   \item Goswami: which features matter for stocks. One model, nothing breaks
   \item Artelt: counterfactuals old vs new model. No stocks, no SHAP comparison
   \item us: Artelt's question on Goswami's kind of data, with instance counterfactual
 \end{itemize}
 
-\section{Things to be aware of}
+\textbf{Papers}
 \begin{itemize}
-  \item comparing counterfactuals old vs new is NOT our idea (Artelt)
-  \item biggest risk: NICE differs between any two retrains, even when nothing broke
-  \item DiCE has a mode that picks from real data (kdtree). Avoid, too close to NICE
-  \item check DiCE is fast enough on XGBoost
+  \item NICE: Brughmans et al. 2023, arXiv 2104.07411
+  \item DiCE: Mothilal et al. 2020, arXiv 1905.07697
+  \item Artelt et al. 2021, arXiv 2104.02459 (closest to ours)
+  \item Hinder et al. 2022, ESANN (scores which features drifted, close to our scoring)
+  \item Muschalik et al. 2022 (where the PFI baseline comes from)
+  \item Native Guide: Delaney et al. 2021 (Eoin's)
+  \item Goswami and Uddin 2025, Annals of Operations Research
 \end{itemize}
 
-\section{Still deciding}
+\textbf{Setup}
 \begin{itemize}
-  \item start small on Artelt's blobs data (DiCE vs NICE vs SHAP), then stocks?
-  \item is the right answer known for Artelt's real datasets? (check)
+  \item run part 1: \texttt{.venv/bin/python experiments/toy.py}, settings in \texttt{configs/toy.yaml}
+  \item Python 3.11. NICE needs pandas below 2, so use dice-ml 0.11 (not tried together yet)
+  \item Mac needs \texttt{brew install libomp} for XGBoost
+  \item DiCE genetic mode: set \texttt{initialization="random"}, the default starts from real data
 \end{itemize}
 
 \end{document}
