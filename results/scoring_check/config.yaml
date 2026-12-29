@@ -1,0 +1,21 @@
+repeats: 30
+queries: 300
+workers: 7
+bootstraps: 6
+test_rows: 4000
+breaks: [1, 0.5, 0, -0.5, -1]
+
+# [rows, noise], 12.1 is roughly stock-level noise
+settings: [[14000, 1.0], [14000, 12.1], [14000, 24.4], [5000, 12.1]]
+
+# [correlation between A and D, weight of D]
+structures:
+  indep: [0, 0]
+  lookalike_useless: [0.9, 0]
+  lookalike_useful: [0.9, 1]
+
+model:
+  n_estimators: 100
+  max_depth: 5
+  learning_rate: 0.01
+  n_jobs: 1

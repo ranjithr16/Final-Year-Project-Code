@@ -24,6 +24,65 @@ Stock model gets retrained after the market changes. Which pattern broke? Which 
 
 \section{Log}
 
+\textbf{Set 7}
+
+Went through the P6 (evaluating results) and P8 (presenting results) lecture material and checked our numbers against it.
+\begin{itemize}
+  \item \textbf{did:} redid the ranges on the gaps with a better method (BCa bootstrap). Barely moved
+  \item \textbf{did:} corrected for comparing three methods at once. SHAP still ahead: 4 points over NICE (0.4 to 7.7), 5 to 6 over DiCE (1.9 to 8.6)
+  \item \textbf{found:} SHAP's lead over NICE really is bigger when A stops mattering than when it flips, by 7.6 points (4.4 to 10.4)
+  \item \textbf{found:} 30 repeats is enough overall, a bit thin for one break size (would want about 70)
+  \item \textbf{realised:} ``tie'' = we can't tell them apart, NOT that they're equal. Same goes for NICE vs DiCE in Set 6
+  \item \textbf{decided:} give the gap and its range, never ``significant'' or ``no difference''
+  \item \textbf{decided:} say how many scorings we tried (116), so it doesn't look cherry-picked
+  \item \textbf{decided:} write the fake data part up as ADEMP (aims, data, estimand, methods, performance)
+  \item \textbf{come back to:} more repeats in section 4 if we want claims per break size
+  \item \textbf{come back to:} read the ADEMP paper (Morris et al. 2019)
+\end{itemize}
+
+Also went back through the initial doc for anything we'd lost. The warning part stays cut.
+\begin{itemize}
+  \item \textbf{decided:} same tuning effort for every method, and say what it was (32 SHAP versions, 40 NICE, 40 DiCE)
+  \item \textbf{decided:} pick the real events (COVID etc.) and dates BEFORE looking at results
+  \item \textbf{come back to:} part 2 noise needs extreme months like real returns, not just the right amount of noise
+  \item \textbf{come back to:} redo one of Artelt's experiments to show our old vs new comparison works
+  \item \textbf{come back to:} why not a ready-made drift benchmark (River, MOA)? Check if any test WHICH feature broke
+\end{itemize}
+
+\textbf{Set 6}
+
+Part 1 has 4 sections: setup, ask the methods, score one run, repeat and stress it. First two are done. Then a big check on how to score the methods: 360 experiments, fake data. Full details: \texttt{results/scoring\_check/README.md}
+\begin{itemize}
+  \item \textbf{did:} DiCE, NICE and SHAP run on the old and new models, same 200 stocks. Every counterfactual flips the prediction, changes 1 or 2 features
+  \item \textbf{decided:} DiCE uses random mode, not genetic. Never starts from real stocks
+  \item \textbf{found:} DiCE isn't slow, Set 5 ran it badly. About 0.03s per stock in a batch
+  \item \textbf{did:} tried every scoring on every method: direction, amounts, shares, CounterShapley, stock by stock, all with and without ``surprise''
+  \item \textbf{found:} best scoring: SHAP = normal amounts, NICE and DiCE = direction only. All averaged over the stocks
+  \item \textbf{found:} picks the right feature: SHAP 78\%, NICE 74\%, DiCE 73\%, PFI 51\%. Guessing = 20\%
+  \item \textbf{decided:} lock that scoring in, no surprise. Chosen before touching stocks, don't change it later because of who wins
+  \item \textbf{decided:} metrics: A first (main), average place (credit for near misses), break vs no break. Always show it by break size too
+  \item \textbf{found:} A in the top two: SHAP 90\%, DiCE 85\%, NICE 84\%. Average place: SHAP 1.40, NICE and DiCE 1.53 (guessing = 3)
+  \item \textbf{found:} second is often not a close second. A's change is only about 55 to 60\% of the winner's
+  \item \textbf{found:} break vs no break: all three level (about 0.85, 1 = perfect). Only about 0.7 when A is half as strong
+  \item \textbf{found:} \textbf{watch out,} even when nothing broke they pick A 25 to 33\% of the time, not 20\%. Features that matter wobble more
+  \item \textbf{found:} with a look-alike that matters, SHAP's misses blame the look-alike 87\% of the time (DiCE 57\%, NICE 55\%)
+  \item \textbf{found:} full flip: all three tie (about 86\%). A stops mattering: SHAP 80\%, NICE 72\%, DiCE 73\%
+  \item \textbf{found:} NICE and DiCE too close to separate. So Set 5's ``borrowing from real stocks helps'' doesn't hold up
+  \item \textbf{found:} the scoring changes the winner. SHAP on direction only drops to 60\% and loses to both
+  \item \textbf{found:} amounts don't help NICE (63 to 66\%) or DiCE (69 to 73\%)
+  \item \textbf{found:} surprise (change / usual change when nothing broke) made the best version of every method worse. SHAP 78\% to 60\%, NICE 74\% to 64\%, DiCE 73\% to 64\%
+  \item \textbf{found:} surprise only helps weak scorings. SHAP direction, stock by stock: 50\% to 74\%, but needs no-break runs. 68\% with the version that works on real stocks
+  \item \textbf{found:} look-alike features hurt everyone. SHAP 89\% to 70--76\%, NICE 86\% to 66--71\%
+  \item \textbf{found:} PFI is bad at flips (36\%), it can't see direction
+  \item \textbf{realised:} units don't need to match. Each method ranks the features its own way, we only ask if A came first
+  \item \textbf{realised:} SHAP gives every feature a + or -, so it needs amounts. NICE and DiCE only touch 1 or 2, so being picked already means it matters
+  \item \textbf{realised:} likely story: counterfactuals match SHAP when a pattern reverses, fall behind when it fades
+  \item \textbf{come back to:} does that hold on real stock features? (part 2)
+  \item \textbf{come back to:} A was always the broken one, and they lean towards A anyway. Break other features too
+  \item \textbf{come back to:} show SHAP on direction only in the thesis too, so it doesn't look hidden
+  \item \textbf{come back to:} small side table on how good the counterfactuals are (Keane et al. 2021)
+\end{itemize}
+
 \textbf{Set 5}
 
 Rough throwaway test on fake data. Only 16 to 24 repeats, so gaps of 10 to 20 points could be luck.
@@ -144,14 +203,19 @@ Same loop every time: break one thing, retrain, ask each method what broke, chec
   \item Muschalik et al. 2022 (where the PFI baseline comes from)
   \item Native Guide: Delaney et al. 2021 (Eoin's)
   \item Goswami and Uddin 2025, Annals of Operations Research
+  \item CounterShapley, arXiv 2306.06506 (splits a counterfactual's effect between features)
+  \item Keane et al. 2021, arXiv 2103.01035 (how to judge counterfactuals)
+  \item DiCiccio and Efron 1996, Hesterberg 2011 (bootstrap ranges)
+  \item Amrhein et al. 2019, Wasserstein and Lazar 2016 (don't say ``significant'')
+  \item Morris et al. 2019, ADEMP (how to write up simulation studies)
 \end{itemize}
 
 \textbf{Setup}
 \begin{itemize}
   \item run part 1: \texttt{.venv/bin/python experiments/toy.py}, settings in \texttt{configs/toy.yaml}
-  \item Python 3.11. NICE needs pandas below 2, so use dice-ml 0.11 (not tried together yet)
+  \item Python 3.11. NICE needs pandas below 2, so use dice-ml 0.11 (works)
   \item Mac needs \texttt{brew install libomp} for XGBoost
-  \item DiCE genetic mode: set \texttt{initialization="random"}, the default starts from real data
+  \item DiCE: use random mode, never kdtree (it picks from real data)
 \end{itemize}
 
 \end{document}

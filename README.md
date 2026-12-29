@@ -70,6 +70,7 @@ python experiments/<experiment>.py --config configs/<experiment>.yaml
 ### Metrics
 - **Top-1 localisation accuracy:** how often the true broken feature ranks first.
 - **Mean rank** of the true broken feature.
+- **Who gets blamed:** which feature is picked when the answer is wrong, and when nothing broke.
 - **Null-test separation:** AUROC of disagreement scores with a planted break against two refits with no break. A method is only useful if a real break stands out clearly from ordinary refit noise.
 
 Each configuration is repeated across seeds and windows, and reported as a mean with a 95% confidence interval.
@@ -94,7 +95,7 @@ Each configuration is repeated across seeds and windows, and reported as a mean 
 
 ### Ablations
 - Distance measure for the nearest unlike neighbour.
-- Disagreement score: usage-frequency difference vs per-instance Jaccard distance vs magnitude-weighted.
+- Disagreement score: done on fake data, see `results/scoring_check/README.md`.
 - Feature-copy order in NICE.
 - Median labels vs decile labels.
 

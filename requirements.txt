@@ -1,4 +1,8 @@
 numpy<2
+pandas<2
 pyyaml
 scikit-learn
+scipy
 xgboost
+NICEx
+dice-ml==0.11
