@@ -24,17 +24,6 @@ Stock model gets retrained after the market changes. Which pattern broke? Which 
 
 \section{Log}
 
-\textbf{Set 6}
-
-\begin{itemize}
-  \item \textbf{did:} DiCE, NICE and SHAP all run on the old and new models, same 200 stocks
-  \item \textbf{did:} checked them. Every counterfactual flips the prediction and changes 1 or 2 features. SHAP adds up to the model's prediction
-  \item \textbf{decided:} score all three on direction only, -1 to +1. How often raising a feature helps, minus how often it hurts
-  \item \textbf{decided:} also report SHAP with its amounts, direction only might undersell it
-  \item \textbf{found:} on one example stock, NICE and SHAP noticed A had flipped. DiCE changed E, which does nothing. Only one stock though
-  \item \textbf{come back to:} does DiCE keep blaming D and E?
-\end{itemize}
-
 \textbf{Set 5}
 
 Rough throwaway test on fake data. Only 16 to 24 repeats, so gaps of 10 to 20 points could be luck.
