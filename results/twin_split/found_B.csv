@@ -1,0 +1,17 @@
+method,noise,lookalike,twins apart,twins together,gain,low,high
+NICE,easy,0.0,99.2,95.8,-3.3,-10.0,-0.8
+NICE,easy,0.5,95.0,96.7,1.7,0.0,5.8
+NICE,easy,0.7,97.5,96.7,-0.8,-4.2,0.0
+NICE,easy,0.9,95.0,96.7,1.7,0.0,5.0
+NICE,stock-like,0.0,70.8,70.8,0.0,-5.0,5.0
+NICE,stock-like,0.5,57.5,65.0,7.5,0.8,13.3
+NICE,stock-like,0.7,71.7,77.5,5.8,-1.7,14.2
+NICE,stock-like,0.9,59.2,70.8,11.7,5.8,18.3
+SHAP,easy,0.0,100.0,99.2,-0.8,-4.2,0.0
+SHAP,easy,0.5,98.3,96.7,-1.7,-5.0,0.0
+SHAP,easy,0.7,98.3,99.2,0.8,-1.7,4.2
+SHAP,easy,0.9,85.0,99.2,14.2,8.3,21.7
+SHAP,stock-like,0.0,81.7,80.0,-1.7,-5.8,1.7
+SHAP,stock-like,0.5,75.8,82.5,6.7,1.7,12.5
+SHAP,stock-like,0.7,68.3,80.0,11.7,5.8,18.3
+SHAP,stock-like,0.9,60.0,80.0,20.0,14.2,25.8

@@ -1,0 +1,7 @@
+run,method,feature 1,feature 2,feature 2 first (%),flipped
+changed,DiCE,0.003,0.486,100.0,1.0
+changed,NICE,0.005,0.993,100.0,1.0
+changed,SHAP,0.817,0.615,0.0,
+nothing changed,DiCE,0.001,0.041,90.0,1.0
+nothing changed,NICE,0.0,0.0,0.0,1.0
+nothing changed,SHAP,0.318,0.007,0.0,

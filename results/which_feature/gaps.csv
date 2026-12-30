@@ -1,0 +1,58 @@
+group,pair,gap,low,high,corrected low,corrected high
+all,SHAP - NICE,-0.2,-1.9,1.5,-2.3,1.9
+all,SHAP - DiCE,5.8,3.4,8.3,2.8,8.8
+all,NICE - DiCE,6.0,4.0,8.5,3.5,9.2
+easy,SHAP - NICE,4.8,2.5,7.1,2.0,7.6
+easy,SHAP - DiCE,11.3,7.8,15.2,7.2,16.1
+easy,NICE - DiCE,6.6,2.7,10.8,1.8,11.9
+"easy, look-alike",SHAP - NICE,-12.6,-18.5,-7.9,-20.0,-7.0
+"easy, look-alike",SHAP - DiCE,1.4,-2.7,5.8,-3.6,6.8
+"easy, look-alike",NICE - DiCE,14.0,8.3,19.4,6.9,20.6
+stock-like,SHAP - NICE,12.3,7.2,18.6,6.2,20.2
+stock-like,SHAP - DiCE,6.9,0.8,13.6,-0.5,15.1
+stock-like,NICE - DiCE,-5.4,-11.8,-0.1,-13.5,1.1
+"stock-like, look-alike",SHAP - NICE,-5.5,-11.2,-0.8,-12.6,0.3
+"stock-like, look-alike",SHAP - DiCE,3.5,-1.8,9.3,-2.9,10.6
+"stock-like, look-alike",NICE - DiCE,9.0,2.6,15.4,1.2,16.8
+size -0.5,SHAP - NICE,-2.6,-5.7,0.3,-6.5,1.0
+size -0.5,SHAP - DiCE,2.0,-0.9,4.6,-1.6,5.1
+size -0.5,NICE - DiCE,4.6,1.5,7.2,0.7,7.7
+size -1,SHAP - NICE,-4.1,-7.3,-0.8,-7.9,0.0
+size -1,SHAP - DiCE,1.9,-0.7,4.7,-1.2,5.3
+size -1,NICE - DiCE,5.9,2.9,8.3,2.1,8.9
+size 0,SHAP - NICE,3.2,-0.3,6.7,-1.0,7.5
+size 0,SHAP - DiCE,9.4,5.8,12.9,5.1,13.8
+size 0,NICE - DiCE,6.1,2.6,9.5,1.8,10.2
+size 0.5,SHAP - NICE,7.2,3.9,10.5,3.1,11.1
+size 0.5,SHAP - DiCE,14.5,9.7,18.7,8.5,19.6
+size 0.5,NICE - DiCE,7.3,2.9,10.8,1.9,11.5
+size wakes up,SHAP - NICE,-5.0,-12.5,1.7,-14.5,3.3
+size wakes up,SHAP - DiCE,1.2,-7.5,9.2,-9.6,10.8
+size wakes up,NICE - DiCE,6.2,-2.1,14.6,-4.2,16.2
+A breaks,SHAP - NICE,5.5,3.1,8.0,2.6,8.6
+A breaks,SHAP - DiCE,5.0,2.3,8.0,1.7,8.6
+A breaks,NICE - DiCE,-0.5,-3.5,2.4,-4.3,3.1
+B breaks,SHAP - NICE,-0.8,-4.8,3.1,-5.7,3.9
+B breaks,SHAP - DiCE,5.7,1.7,9.5,0.7,10.3
+B breaks,NICE - DiCE,6.5,3.2,9.8,2.5,10.5
+C breaks,SHAP - NICE,4.2,-0.1,8.4,-1.0,9.5
+C breaks,SHAP - DiCE,9.5,5.0,14.3,4.1,15.3
+C breaks,NICE - DiCE,5.3,-1.8,10.7,-3.5,11.8
+D breaks,SHAP - NICE,-5.1,-9.2,-0.9,-10.1,0.0
+D breaks,SHAP - DiCE,7.6,3.0,12.6,2.1,13.8
+D breaks,NICE - DiCE,12.7,8.8,16.8,8.0,17.6
+E breaks,SHAP - NICE,-5.0,-12.5,1.7,-14.5,3.3
+E breaks,SHAP - DiCE,1.2,-7.5,9.2,-9.6,10.8
+E breaks,NICE - DiCE,6.2,-2.1,14.6,-4.2,16.2
+look-alike minus none,SHAP - NICE,-17.6,-24.6,-11.9,-26.5,-10.8
+look-alike minus none,SHAP - DiCE,-6.7,-12.2,-1.0,-13.5,0.3
+look-alike minus none,NICE - DiCE,10.9,5.0,17.0,3.7,18.5
+full flip minus half as strong,SHAP - NICE,-11.3,-16.5,-6.2,-17.6,-5.2
+full flip minus half as strong,SHAP - DiCE,-12.6,-16.9,-7.8,-17.8,-6.5
+full flip minus half as strong,NICE - DiCE,-1.4,-6.0,3.5,-7.1,4.5
+look-alike,SHAP - NICE,-9.0,-13.4,-5.5,-14.4,-4.8
+look-alike,SHAP - DiCE,2.5,-1.2,6.5,-1.9,7.3
+look-alike,NICE - DiCE,11.5,7.6,15.7,6.8,16.7
+no look-alike,SHAP - NICE,8.5,5.6,12.0,5.0,12.9
+no look-alike,SHAP - DiCE,9.1,5.5,12.9,4.8,13.7
+no look-alike,NICE - DiCE,0.6,-2.8,4.3,-3.5,5.0

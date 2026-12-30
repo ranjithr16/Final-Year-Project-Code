@@ -1,0 +1,16 @@
+repeats: 30
+queries: 200
+workers: 3
+
+# D is a look-alike of A, B is unrelated to both
+weights: {A: 1, B: 0.6, C: 0.3, D: 0.6, E: 0}
+lookalikes: [0, 0.5, 0.7, 0.9]
+
+# B's weight is multiplied by these
+breaks: [0.5, 0, -0.5, -1]
+
+noise_levels:
+  easy: {rows: 2000, noise: 1.0}
+  stock-like: {rows: 14000, noise: 12.1}
+
+model: {n_estimators: 100, max_depth: 5, learning_rate: 0.01, n_jobs: 1}

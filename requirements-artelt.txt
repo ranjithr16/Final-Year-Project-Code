@@ -1,0 +1,4 @@
+# Only for experiments/artelt_reproduce.py, in its own environment (Python 3.11)
+# Install with --no-deps, ceml asks for large packages this experiment never uses
+ceml==0.7
+sklearn-lvq==1.1.1

@@ -1,0 +1,14 @@
+repeats: 30
+
+# Artelt's blobs: centre of each group and its class, 200 points in each
+points: 200
+old_blobs: [[[0, 0], 0], [[5, 0], 1]]
+query_blob: [0, 5]
+
+# The extra group the model is updated with. Changed = feature 2 starts to matter
+new_blob:
+  changed: [[5, 5], 0]
+  nothing changed: [[5, 0], 1]
+
+# XGBoost settings, same as our other fake data
+model: {n_estimators: 100, max_depth: 5, learning_rate: 0.01, n_jobs: 1}

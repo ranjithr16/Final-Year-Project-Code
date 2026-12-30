@@ -2,6 +2,8 @@
 
 Run 28 to 29 December 2026, on fake data only. 360 experiments, about 4.5 hours, no failures.
 
+**Rerun 30 December with a DiCE bug fixed** (see `results/which_feature/README.md`). All numbers here are from the rerun. SHAP, NICE and PFI came out identical. DiCE went from 72.6% to 73.8%, and its best scoring is still direction.
+
 ## Question
 
 Each method says what changed between the old and new model in its own way. How do we turn that into one number per feature, so we can fairly ask which method finds the broken one?
@@ -12,7 +14,7 @@ Each method says what changed between the old and new model in its own way. How 
 |---|---|---|
 | SHAP | normal amounts, averaged over the stocks | 78% |
 | NICE | direction only, averaged over the stocks | 74% |
-| DiCE | direction only, averaged over the stocks | 73% |
+| DiCE | direction only, averaged over the stocks | 74% |
 | PFI (extra baseline) | change in importance | 51% |
 
 Guessing gets 20%, but A gets picked 25 to 33% of the time even when nothing broke (see "Fairness checks"). Dividing by each method's usual wobble ("surprise") made all of these worse.
@@ -35,7 +37,7 @@ Details:
 - Each repeat trains 1 old model, 5 new ones (one per break size) and 6 refits on reshuffled old data.
 - DiCE, NICE and SHAP explain the same 300 stocks. PFI uses 4,000 separate rows.
 - XGBoost: 100 trees, depth 5, learning rate 0.01. DiCE uses `random` mode, NICE uses `sparsity`.
-- Check: every DiCE and NICE counterfactual flipped the prediction, changing about 1.6 and 1.5 features on average.
+- Check: every NICE counterfactual flipped the prediction, and all but one of DiCE's 1.3 million, changing about 1.5 (NICE) and 1.6 (DiCE) features on average.
 
 ## Scorings tried
 
@@ -68,18 +70,18 @@ We only compare ranks inside each method, so the units never need to match.
 
 | | SHAP | NICE | DiCE | PFI |
 |---|---|---|---|---|
-| Full flip (-1) | 86% | 86% | 85% | 36% |
-| Half flip (-0.5) | 86% | 82% | 81% | 56% |
-| Stops mattering (0) | 80% | 72% | 73% | 57% |
-| Half as strong (0.5) | 61% | 56% | 52% | 56% |
+| Full flip (-1) | 86% | 86% | 83% | 36% |
+| Half flip (-0.5) | 86% | 82% | 80% | 56% |
+| Stops mattering (0) | 80% | 72% | 76% | 57% |
+| Half as strong (0.5) | 61% | 56% | 56% | 56% |
 
 ### By look-alikes
 
 | | SHAP | NICE | DiCE | PFI |
 |---|---|---|---|---|
-| None | 89% | 86% | 82% | 51% |
-| Useless copy of A | 76% | 71% | 72% | 47% |
-| Copy that also matters | 70% | 66% | 64% | 55% |
+| None | 89% | 86% | 86% | 51% |
+| Useless copy of A | 76% | 71% | 71% | 47% |
+| Copy that also matters | 70% | 66% | 65% | 55% |
 
 ### Other ways of looking at it
 
@@ -87,13 +89,13 @@ We only compare ranks inside each method, so the units never need to match.
 |---|---|---|---|---|
 | SHAP | 78% | 90% | 1.40 | 0.85 |
 | NICE | 74% | 84% | 1.53 | 0.85 |
-| DiCE | 73% | 85% | 1.53 | 0.86 |
+| DiCE | 74% | 85% | 1.53 | 0.85 |
 | PFI | 51% | 72% | 2.01 | 0.64 |
 | Guessing | 20% | 40% | 3 | 0.5 |
 
-- **Near misses:** when wrong, A is second 55% of the time for SHAP, 46% DiCE, 41% NICE. But A's change is typically only 54 to 61% of the winner's, so these are often clear misses.
-- **Setup by setup:** out of 48 setup and break size combinations, SHAP is best alone in 19, DiCE in 5, NICE in 4, and 20 are tied (these three only).
-- **Break vs none:** the three are level overall. By break size it's about 0.96 for a full flip but only 0.70 to 0.72 when A is half as strong. Using A's own change instead of the biggest one gives nearly the same (`break_vs_none.csv`).
+- **Near misses:** when wrong, A is second 55% of the time for SHAP, 43% DiCE, 41% NICE. But A's change is typically only 54 to 60% of the winner's, so these are often clear misses.
+- **Setup by setup:** out of 48 setup and break size combinations, SHAP is best alone in 20, DiCE in 4, NICE in 3, and 21 are tied (these three only).
+- **Break vs none:** the three are level overall. By break size it's about 0.96 for a full flip but only 0.69 to 0.72 when A is half as strong. Using A's own change instead of the biggest one gives nearly the same (`break_vs_none.csv`).
 
 ### Fairness checks
 
@@ -101,14 +103,14 @@ We only compare ranks inside each method, so the units never need to match.
 
 | Picks A when nothing broke | SHAP | NICE | DiCE | PFI |
 |---|---|---|---|---|
-| No look-alike | 28% | 32% | 23% | 37% |
-| Useless copy | 28% | 25% | 24% | 29% |
+| No look-alike | 28% | 32% | 24% | 37% |
+| Useless copy | 28% | 25% | 22% | 29% |
 | Copy that also matters | 41% | 35% | 28% | 32% |
 | Average | 32% | 31% | 25% | 33% |
 
 Features that matter wobble more, so they get picked more. The honest floor is about 25 to 33%, not 20%. SHAP and NICE lean about the same, so it doesn't explain SHAP's lead over NICE. DiCE leans less, so its gap to SHAP may be slightly flattered. Breaking a feature other than A would test this properly.
 
-**Who gets blamed when wrong?** With a look-alike that also matters, SHAP blames the look-alike 87% of the time (DiCE 57%, NICE 55%). So SHAP mostly lands on the wrong twin, while the others' mistakes are more spread out. Full table in `blamed.csv`.
+**Who gets blamed when wrong?** With a look-alike that also matters, SHAP blames the look-alike 87% of the time (DiCE 65%, NICE 55%). So SHAP mostly lands on the wrong twin, while the others' mistakes are more spread out. Full table in `blamed.csv`.
 
 ### Gaps
 
@@ -117,15 +119,17 @@ BCa bootstrap over the 30 repeats, 30,000 resamples. The corrected range allows 
 | | Gap | 95% range | Corrected range |
 |---|---|---|---|
 | SHAP - NICE | 4.2 points | 1.1 to 7.1 | 0.4 to 7.7 |
-| SHAP - DiCE | 5.5 points | 2.5 to 8.1 | 1.9 to 8.6 |
-| NICE - DiCE | 1.4 points | -1.6 to 4.3 | -2.2 to 4.9 |
+| SHAP - DiCE | 4.4 points | 1.7 to 7.0 | 1.1 to 7.6 |
+| NICE - DiCE | 0.2 points | -2.5 to 2.9 | -3.1 to 3.4 |
 | SHAP - NICE, full flips only | 0.3 points | -3.1 to 3.6 | -3.9 to 4.4 |
+| SHAP - DiCE, full flips only | 2.9 points | -0.3 to 7.2 | -0.8 to 8.3 |
 | SHAP - NICE, A stops mattering | 7.9 points | 3.6 to 12.5 | 2.8 to 13.5 |
+| SHAP - DiCE, A stops mattering | 4.3 points | -0.3 to 9.0 | -1.1 to 10.0 |
 
-- **Is SHAP's lead really bigger when A fades?** Tested directly (lead when A stops mattering minus lead on a full flip): 7.6 points over NICE (95% range 4.4 to 10.4), 6.2 over DiCE (1.0 to 11.7). Part of this could be a ceiling, since everyone scores near 100% on easy full flips.
-- **"Tied" means we can't tell them apart, not that they're equal.** On full flips the true gap could still be 3 or 4 points either way.
-- **Average place:** SHAP is 0.13 places better than both NICE and DiCE (95% range 0.07 to 0.19, percentile bootstrap, side script).
-- **Enough repeats?** To have about an 80% chance of spotting a true 5 point gap takes roughly 20 to 24 repeats overall, but up to about 70 for a single break size. So 30 is enough overall and thin for the breakdowns.
+- **Is SHAP's lead really bigger when A fades?** Tested directly (lead when A stops mattering minus lead on a full flip): 7.6 points over NICE (95% range 4.4 to 10.4), so yes. Over DiCE it's 1.4 (-3.9 to 6.4), so we can't say. The run before the DiCE fix did suggest it for DiCE too, so don't quote that. Part of NICE's gap could be a ceiling, since everyone scores near 100% on easy full flips.
+- **"Tied" means we can't tell them apart, not that they're equal.** On full flips SHAP and NICE could still be 3 or 4 points apart either way.
+- **Average place:** SHAP is 0.13 places better than both NICE and DiCE (95% ranges about 0.07 to 0.19, percentile bootstrap, side script).
+- **Enough repeats?** To have about an 80% chance of spotting a true 5 point gap takes roughly 18 to 24 repeats overall, but up to about 70 for a single break size. So 30 is enough overall and thin for the breakdowns.
 
 ### Scoring versions (averaged over the stocks)
 
@@ -140,16 +144,16 @@ BCa bootstrap over the 30 repeats, 30,000 resamples. The corrected range allows 
 | NICE credit | 64% | 52% | 54% |
 | NICE distance | 63% | 59% | 55% |
 | NICE used | 50% | 41% | 40% |
-| DiCE share | **73%** | 58% | 53% |
-| DiCE distance | 73% | 62% | 56% |
-| DiCE direction | **73%** | 64% | 58% |
-| DiCE credit | 69% | 53% | 52% |
-| DiCE used | 49% | 34% | 35% |
+| DiCE direction | **74%** | 63% | 58% |
+| DiCE distance | 72% | 63% | 57% |
+| DiCE share | 72% | 55% | 53% |
+| DiCE credit | 66% | 52% | 49% |
+| DiCE used | 45% | 34% | 31% |
 | PFI | **51%** | 34% | 38% |
 
-Per stock was much worse for NICE and DiCE (best 41% and 37%). The exception is SHAP direction, per stock, with surprise: 74% with no-break runs, 68% with bootstrap refits, 50% without.
+Per stock was much worse for NICE and DiCE (best 41% and 38%). The exception is SHAP direction, per stock, with surprise: 74% with no-break runs, 68% with bootstrap refits, 50% without.
 
-**Guarding against luck:** we tried 116 versions in total (32 SHAP, 40 NICE, 40 DiCE, 4 PFI), all in `all_versions.csv`. With this many, one can look best by chance. So the scoring was chosen on half the repeats and tested on the other half. Both halves chose the same one for each method, and it held up: SHAP 78%, NICE 74%, DiCE 73%, PFI 51%.
+**Guarding against luck:** we tried 116 versions in total (32 SHAP, 40 NICE, 40 DiCE, 4 PFI), all in `all_versions.csv`. With this many, one can look best by chance. So the scoring was chosen on half the repeats and tested on the other half. Both halves chose the same one for each method, and it held up: SHAP 78%, NICE 74%, DiCE 74%, PFI 51%.
 
 ## What we took from it
 
@@ -158,7 +162,7 @@ Per stock was much worse for NICE and DiCE (best 41% and 37%). The exception is 
 - **Why surprise backfires (not tested):** useless features barely wobble, so tiny random changes in them look huge.
 - **PFI misses flips** because it has no direction.
 - **CounterShapley isn't needed** for the main score.
-- **Likely story:** we can't separate counterfactuals from SHAP when a pattern reverses, but they fall behind when it fades.
+- **Likely story:** we can't separate counterfactuals from SHAP when a pattern reverses. When it fades, NICE falls behind SHAP. DiCE might too, but we can't say.
 
 ## Locked in
 
@@ -169,6 +173,7 @@ Per stock was much worse for NICE and DiCE (best 41% and 37%). The exception is 
 
 ## Limits
 
+- **Followed up:** this only ever broke A. Breaking every feature changed the picture for NICE vs DiCE and for look-alikes, see `results/which_feature/README.md`.
 - The overall number averages easy and hard setups equally. A different mix would move it, so quote it with the breakdown.
 
 - The ranges only cover luck between repeats of this fake data, not whether it carries over to real stocks.

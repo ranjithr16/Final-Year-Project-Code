@@ -1,0 +1,75 @@
+setup,broken,method,A,B,C,D,E
+easy,A,DiCE,0.0,100.0,0.0,0.0,0.0
+easy,A,PFI,0.0,43.0,7.0,50.0,0.0
+easy,B,DiCE,0.0,0.0,22.0,67.0,11.0
+easy,B,NICE,33.0,0.0,33.0,33.0,0.0
+easy,B,PFI,75.0,0.0,4.0,21.0,0.0
+easy,C,DiCE,18.0,44.0,0.0,32.0,7.0
+easy,C,NICE,15.0,44.0,0.0,41.0,0.0
+easy,C,PFI,54.0,24.0,0.0,22.0,0.0
+easy,C,SHAP,29.0,43.0,0.0,29.0,0.0
+easy,D,DiCE,0.0,57.0,43.0,0.0,0.0
+easy,D,NICE,0.0,50.0,50.0,0.0,0.0
+easy,D,PFI,52.0,48.0,0.0,0.0,0.0
+easy,E,DiCE,50.0,0.0,50.0,0.0,0.0
+easy,E,PFI,100.0,0.0,0.0,0.0,0.0
+"easy, look-alike",A,DiCE,0.0,0.0,50.0,50.0,0.0
+"easy, look-alike",A,NICE,0.0,27.0,45.0,27.0,0.0
+"easy, look-alike",A,PFI,0.0,0.0,0.0,100.0,0.0
+"easy, look-alike",A,SHAP,0.0,0.0,0.0,100.0,0.0
+"easy, look-alike",B,DiCE,59.0,0.0,9.0,32.0,0.0
+"easy, look-alike",B,NICE,18.0,0.0,9.0,73.0,0.0
+"easy, look-alike",B,PFI,88.0,0.0,4.0,7.0,0.0
+"easy, look-alike",B,SHAP,79.0,0.0,0.0,21.0,0.0
+"easy, look-alike",C,DiCE,53.0,20.0,0.0,24.0,3.0
+"easy, look-alike",C,NICE,20.0,22.0,0.0,59.0,0.0
+"easy, look-alike",C,PFI,76.0,2.0,0.0,22.0,0.0
+"easy, look-alike",C,SHAP,51.0,12.0,0.0,37.0,0.0
+"easy, look-alike",D,DiCE,80.0,17.0,4.0,0.0,0.0
+"easy, look-alike",D,NICE,46.0,35.0,19.0,0.0,0.0
+"easy, look-alike",D,PFI,100.0,0.0,0.0,0.0,0.0
+"easy, look-alike",D,SHAP,86.0,8.0,6.0,0.0,0.0
+"easy, look-alike",E,DiCE,44.0,22.0,0.0,33.0,0.0
+"easy, look-alike",E,NICE,33.0,0.0,0.0,67.0,0.0
+"easy, look-alike",E,PFI,81.0,0.0,0.0,19.0,0.0
+"easy, look-alike",E,SHAP,50.0,0.0,0.0,50.0,0.0
+stock-like,A,DiCE,0.0,25.0,25.0,38.0,12.0
+stock-like,A,NICE,0.0,23.0,15.0,54.0,8.0
+stock-like,A,PFI,0.0,46.0,7.0,42.0,5.0
+stock-like,A,SHAP,0.0,20.0,0.0,60.0,20.0
+stock-like,B,DiCE,42.0,0.0,17.0,19.0,22.0
+stock-like,B,NICE,50.0,0.0,6.0,28.0,16.0
+stock-like,B,PFI,54.0,0.0,10.0,28.0,8.0
+stock-like,B,SHAP,32.0,0.0,5.0,50.0,14.0
+stock-like,C,DiCE,29.0,28.0,0.0,28.0,15.0
+stock-like,C,NICE,34.0,34.0,0.0,26.0,5.0
+stock-like,C,PFI,50.0,22.0,0.0,24.0,5.0
+stock-like,C,SHAP,33.0,24.0,0.0,33.0,9.0
+stock-like,D,DiCE,50.0,16.0,12.0,0.0,22.0
+stock-like,D,NICE,19.0,63.0,15.0,0.0,4.0
+stock-like,D,PFI,60.0,22.0,11.0,0.0,6.0
+stock-like,D,SHAP,13.0,40.0,13.0,0.0,33.0
+stock-like,E,DiCE,44.0,11.0,0.0,44.0,0.0
+stock-like,E,NICE,8.0,31.0,15.0,46.0,0.0
+stock-like,E,PFI,41.0,22.0,11.0,26.0,0.0
+stock-like,E,SHAP,29.0,29.0,14.0,29.0,0.0
+"stock-like, look-alike",A,DiCE,0.0,6.0,19.0,62.0,12.0
+"stock-like, look-alike",A,NICE,0.0,21.0,11.0,68.0,0.0
+"stock-like, look-alike",A,PFI,0.0,29.0,7.0,58.0,7.0
+"stock-like, look-alike",A,SHAP,0.0,0.0,6.0,94.0,0.0
+"stock-like, look-alike",B,DiCE,44.0,0.0,10.0,38.0,8.0
+"stock-like, look-alike",B,NICE,45.0,0.0,8.0,42.0,5.0
+"stock-like, look-alike",B,PFI,51.0,0.0,6.0,40.0,2.0
+"stock-like, look-alike",B,SHAP,59.0,0.0,2.0,35.0,4.0
+"stock-like, look-alike",C,DiCE,38.0,14.0,0.0,41.0,7.0
+"stock-like, look-alike",C,NICE,47.0,13.0,0.0,36.0,5.0
+"stock-like, look-alike",C,PFI,56.0,9.0,0.0,34.0,1.0
+"stock-like, look-alike",C,SHAP,40.0,14.0,0.0,42.0,3.0
+"stock-like, look-alike",D,DiCE,54.0,13.0,19.0,0.0,13.0
+"stock-like, look-alike",D,NICE,77.0,7.0,9.0,0.0,7.0
+"stock-like, look-alike",D,PFI,74.0,16.0,7.0,0.0,2.0
+"stock-like, look-alike",D,SHAP,86.0,7.0,4.0,0.0,4.0
+"stock-like, look-alike",E,DiCE,47.0,24.0,6.0,24.0,0.0
+"stock-like, look-alike",E,NICE,57.0,7.0,14.0,21.0,0.0
+"stock-like, look-alike",E,PFI,43.0,11.0,4.0,43.0,0.0
+"stock-like, look-alike",E,SHAP,44.0,6.0,6.0,44.0,0.0

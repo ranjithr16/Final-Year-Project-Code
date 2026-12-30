@@ -11,9 +11,10 @@ def dice_counterfactuals(model, X, y, queries, seed):
         outcome_name="winner",
     )
     explainer = dice_ml.Dice(data, dice_ml.Model(model=model, backend="sklearn"), method="random")
-    result = explainer.generate_counterfactuals(
-        queries, total_CFs=1, desired_class="opposite", random_seed=seed
-    )
+
+    # Seed here, not inside DiCE. Its own seed gives every feature the same random numbers
+    np.random.seed(seed)
+    result = explainer.generate_counterfactuals(queries, total_CFs=1, desired_class="opposite")
 
     # Blank row if no counterfactual was found
     blank = np.full(X.shape[1], np.nan)

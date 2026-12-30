@@ -44,7 +44,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Core dependencies: `xgboost`, `scikit-learn`, `NICEx`, `dice-ml`, `shap`, `pandas`, `pyarrow`, `yfinance`.
+Core dependencies: `xgboost`, `scikit-learn`, `NICEx`, `dice-ml`, `shap`, `pandas`, `matplotlib`, `pyarrow`, `yfinance`.
 
 ## Data
 

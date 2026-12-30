@@ -24,6 +24,71 @@ Stock model gets retrained after the market changes. Which pattern broke? Which 
 
 \section{Log}
 
+\textbf{Set 11}
+
+\begin{itemize}
+  \item \textbf{did:} redid Artelt's blobs with their own tool. Matches the chart in their paper (feature 2 changes most)
+  \item \textbf{did:} ran our three on the same kind of blobs. DiCE and NICE say feature 2, like Artelt. SHAP says feature 1
+  \item \textbf{realised:} SHAP isn't just wrong there. Feature 1 had all the credit, now the two share it, so both moved
+  \item \textbf{found:} DiCE has a bug. Set its seed and every feature gets the SAME random numbers. Newest version has it too
+  \item \textbf{did:} worked around it (set the seed outside DiCE) and reran all 240 repeats. The rest came out identical
+  \item \textbf{found:} DiCE goes from 65\% to 68\%. So ignore the DiCE numbers in Sets 5 to 9
+  \item \textbf{found:} NICE vs DiCE: can't separate them without a look-alike. With one, NICE is 11.5 points ahead (7.6 to 15.7)
+  \item \textbf{did:} tested the twin fix with every feature breaking, not just B
+  \item \textbf{found:} it's big for SHAP. At 0.9: 78 to 96\% (easy), 63 to 78\% (stock-like). Does about nothing for NICE
+  \item \textbf{found:} with the fix SHAP beats NICE everywhere, by about 12 points at 0.9
+  \item \textbf{realised:} so NICE's win was really about how we score look-alikes, not SHAP missing the break
+  \item details: \texttt{results/artelt\_blobs/}, \texttt{results/which\_feature/}
+  \item \textbf{did:} reran the scoring check (Set 6) with DiCE fixed. DiCE is 74\%, direction is still its best scoring. The rest is identical
+  \item \textbf{found:} one thing from Set 6 changes. SHAP's lead grows when a pattern fades, but only against NICE. For DiCE we can't say
+  \item \textbf{come back to:} tell the DiCE people about the bug?
+\end{itemize}
+
+\textbf{Set 10}
+
+\begin{itemize}
+  \item \textbf{did:} weaker look-alikes (0.5 and 0.7), another 120 repeats
+  \item \textbf{found:} SHAP still leads up to 0.7. NICE only wins at 0.9, so they have to be VERY alike
+  \item SHAP minus NICE: 8.5 points at 0, 6.3 at 0.5, 5.1 at 0.7, then $-9$ at 0.9
+  \item \textbf{did:} tested our guess on why SHAP slips. Retrained with nothing broken and watched the twins
+  \item \textbf{found:} guess was right. The split between the twins moves every retrain, their total barely does
+  \item \textbf{found:} fix = score the twins as one feature. SHAP finds B 80\% of the time instead of 60\% (stock-like noise)
+  \item \textbf{realised:} the catch is you only know it was one of the pair, not which
+  \item details: \texttt{results/which\_feature/}, \texttt{results/twin\_split/}
+  \item \textbf{come back to:} the fix is only tested with B breaking. Try the others
+  \item \textbf{come back to:} the switch is somewhere between 0.7 and 0.9, don't know where
+  \item \textbf{come back to:} check how alike the real stock features are, and how we'd choose the groups
+\end{itemize}
+
+\textbf{Set 9}
+
+\begin{itemize}
+  \item \textbf{realised:} one run with only A broken is too surface. Built a proper test
+  \item \textbf{did:} broke every feature in turn (strong, medium, weak, and a useless one that starts to matter). 30 repeats, easy and stock-like noise, with and without a look-alike
+  \item details: \texttt{results/which\_feature/README.md}
+  \item \textbf{found:} look-alikes decide who wins. Without one SHAP beats NICE by 8.5 points (5.6 to 12). With one NICE beats SHAP by 9 (5.3 to 13.6)
+  \item \textbf{found:} SHAP gets confused even when the broken feature ISN'T one of the look-alikes. It blames the twins anyway
+  \item \textbf{found:} NICE beats DiCE by about 9 points overall. Set 6 couldn't separate them because it only broke A
+  \item \textbf{found:} still true: SHAP better when a pattern weakens, NICE better on full flips
+  \item \textbf{found:} weak feature + stock-like noise = nearly guessing for everyone
+  \item \textbf{come back to:} real stock features are full of look-alikes (12 vs 6-month momentum), so part 2 is the real test of this
+  \item \textbf{come back to:} why SHAP slips. Our guess: it splits credit between the twins and the split moves every retrain
+  \item \textbf{come back to:} try weaker look-alikes too, only did 0.9
+\end{itemize}
+
+\textbf{Set 8}
+
+\begin{itemize}
+  \item \textbf{did:} part 1 section 3, scoring one run. Code: \texttt{src/eval/localisation.py}
+  \item \textbf{did:} first chart, \texttt{results/toy/changes.png}
+  \item \textbf{found:} one run, A flipped: all three put A first, by a lot
+  \item \textbf{found:} retrained with nothing broken: every change stays small (0.11 at most, vs 0.8 to 1.1 for A when it broke)
+  \item \textbf{realised:} it's ONE run of the easiest break, so it only shows the pipeline works. The big check in Set 6 is the real evidence
+  \item \textbf{decided:} order from here: section 4, then parts 2 to 5. Interim report runs alongside
+  \item \textbf{come back to:} section 4 is mostly breaking features other than A. The big check already did the repeats, break sizes and PFI
+  \item \textbf{come back to:} redo one of Artelt's experiments before relying on part 1
+\end{itemize}
+
 \textbf{Set 7}
 
 \begin{itemize}
@@ -144,11 +209,13 @@ Same loop every time: break one thing, retrain, ask each method what broke, chec
 \begin{itemize}
   \item make old data (2,000 rows, features A to E), train old model \textit{(done)}
   \item make new data with A flipped, train new model \textit{(done)}
-  \item pick about 100 rows, run DiCE, NICE and SHAP on them under both models
-  \item one number per feature per method: how much did its role change?
-  \item did A come out on top?
-  \item same again with nothing broken, numbers should stay small
-  \item repeat about 20 times, then try smaller breaks (A = 0.5, 0, -0.5)
+  \item pick 200 rows, run DiCE, NICE and SHAP on them under both models \textit{(done)}
+  \item one number per feature per method: how much did its role change? \textit{(done)}
+  \item did A come out on top? \textit{(done, yes for all three)}
+  \item same again with nothing broken, numbers should stay small \textit{(done, they do)}
+  \item repeat, and try smaller breaks (A = 0.5, 0, -0.5) \textit{(done in the big check, 30 repeats)}
+  \item break features other than A \textit{(done, 30 repeats)}
+  \item redo one of Artelt's experiments
   \item move on if: at least one method finds the big break and stays quiet when nothing broke
 \end{itemize}
 

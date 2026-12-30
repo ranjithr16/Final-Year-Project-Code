@@ -1,0 +1,49 @@
+noise,lookalike,pair,scored,gap,low,high
+easy,0.0,SHAP - NICE,both apart,4.8,2.5,7.1
+easy,0.0,SHAP - NICE,both together,6.6,3.1,10.0
+easy,0.0,SHAP - NICE,"SHAP together, NICE apart",3.2,0.6,5.8
+easy,0.0,SHAP - DiCE,both apart,11.3,7.8,15.2
+easy,0.0,SHAP - DiCE,both together,12.4,8.9,15.9
+easy,0.0,SHAP - DiCE,"SHAP together, DiCE apart",9.8,6.4,13.8
+easy,0.5,SHAP - NICE,both apart,4.7,2.3,6.9
+easy,0.5,SHAP - NICE,both together,7.3,4.5,10.7
+easy,0.5,SHAP - NICE,"SHAP together, NICE apart",5.3,2.5,8.0
+easy,0.5,SHAP - DiCE,both apart,11.9,8.7,15.7
+easy,0.5,SHAP - DiCE,both together,10.8,7.9,13.9
+easy,0.5,SHAP - DiCE,"SHAP together, DiCE apart",12.6,8.8,16.7
+easy,0.7,SHAP - NICE,both apart,6.1,4.2,8.2
+easy,0.7,SHAP - NICE,both together,7.7,5.2,10.3
+easy,0.7,SHAP - NICE,"SHAP together, NICE apart",6.8,4.3,9.0
+easy,0.7,SHAP - DiCE,both apart,12.8,9.0,16.8
+easy,0.7,SHAP - DiCE,both together,11.9,8.2,15.7
+easy,0.7,SHAP - DiCE,"SHAP together, DiCE apart",13.4,9.6,17.8
+easy,0.9,SHAP - NICE,both apart,-6.9,-12.6,-2.4
+easy,0.9,SHAP - NICE,both together,10.6,8.1,13.2
+easy,0.9,SHAP - NICE,"SHAP together, NICE apart",11.9,9.0,15.7
+easy,0.9,SHAP - DiCE,both apart,1.8,-1.9,6.7
+easy,0.9,SHAP - DiCE,both together,16.0,12.7,20.0
+easy,0.9,SHAP - DiCE,"SHAP together, DiCE apart",20.7,15.3,26.6
+stock-like,0.0,SHAP - NICE,both apart,11.2,6.4,16.6
+stock-like,0.0,SHAP - NICE,both together,8.9,2.9,15.4
+stock-like,0.0,SHAP - NICE,"SHAP together, NICE apart",9.5,3.7,16.2
+stock-like,0.0,SHAP - DiCE,both apart,4.7,-1.2,11.0
+stock-like,0.0,SHAP - DiCE,both together,5.4,-1.3,12.2
+stock-like,0.0,SHAP - DiCE,"SHAP together, DiCE apart",3.1,-3.5,9.5
+stock-like,0.5,SHAP - NICE,both apart,7.2,2.8,11.7
+stock-like,0.5,SHAP - NICE,both together,10.2,6.1,15.5
+stock-like,0.5,SHAP - NICE,"SHAP together, NICE apart",13.0,8.1,18.4
+stock-like,0.5,SHAP - DiCE,both apart,5.5,0.6,11.0
+stock-like,0.5,SHAP - DiCE,both together,8.8,3.6,13.6
+stock-like,0.5,SHAP - DiCE,"SHAP together, DiCE apart",11.3,6.1,16.6
+stock-like,0.7,SHAP - NICE,both apart,4.0,-0.9,9.2
+stock-like,0.7,SHAP - NICE,both together,10.5,5.5,15.4
+stock-like,0.7,SHAP - NICE,"SHAP together, NICE apart",14.2,8.9,19.0
+stock-like,0.7,SHAP - DiCE,both apart,3.3,-2.5,9.9
+stock-like,0.7,SHAP - DiCE,both together,13.8,7.7,19.9
+stock-like,0.7,SHAP - DiCE,"SHAP together, DiCE apart",13.5,7.4,20.3
+stock-like,0.9,SHAP - NICE,both apart,-3.5,-8.8,1.2
+stock-like,0.9,SHAP - NICE,both together,12.1,6.8,17.2
+stock-like,0.9,SHAP - NICE,"SHAP together, NICE apart",12.3,6.6,17.2
+stock-like,0.9,SHAP - DiCE,both apart,4.7,-0.4,10.2
+stock-like,0.9,SHAP - DiCE,both together,12.6,6.6,18.8
+stock-like,0.9,SHAP - DiCE,"SHAP together, DiCE apart",20.5,15.0,25.9
